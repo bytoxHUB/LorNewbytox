@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bytox x Lor - Roblox Exploit Loader</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+            color: #ffffff;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 107, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(255, 69, 0, 0.1) 0%, transparent 50%);
+            animation: bgMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes bgMove {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-20px) translateY(-10px); }
+            50% { transform: translateX(20px) translateY(10px); }
+            75% { transform: translateX(-10px) translateY(20px); }
+        }
+        
+        .loader-container {
+            text-align: center;
+            z-index: 10;
+            position: relative;
+            background: rgba(20, 20, 20, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 80px;
+            border: 2px solid rgba(255, 107, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            animation: containerGlow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes containerGlow {
+            0% { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+            100% { box-shadow: 0 20px 60px rgba(255, 107, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.2); }
+        }
+        
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ff6b00, #ffa500, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 107, 0, 0.5);
+            animation: logoGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes logoGlow {
+            0% { filter: brightness(1); }
+            100% { filter: brightness(1.2); }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .progress-container {
+            width: 400px;
+            height: 12px;
+            background: rgba(40, 40, 40, 0.8);
+            border-radius: 20px;
+            margin: 30px auto;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 0, 0.2);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b00, #ffa500, #ff4500, #ffa500, #ff6b00);
+            background-size: 200% 100%;
+            border-radius: 20px;
+            width: 0%;
+            transition: width 0.3s ease;
+            animation: progressShine 2s linear infinite;
+            box-shadow: 0 0 20px rgba(255, 107, 0, 0.6);
+        }
+        
+        @keyframes progressShine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        
+        .status-text {
+            font-size: 1rem;
+            color: #ff6b00;
+            margin-top: 20px;
+            font-weight: 600;
+            animation: textPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes textPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .percentage {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ff6b00;
+            border-radius: 50%;
+            animation: float 6s linear infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .loading-dots {
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        .loading-dots span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff6b00;
+            margin: 0 2px;
+            animation: dotPulse 1.4s ease-in-out infinite both;
+        }
+        
+        .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0s; }
+        
+        @keyframes dotPulse {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+        
+        .complete-message {
+            display: none;
+            font-size: 1.5rem;
+            color: #00ff88;
+            font-weight: 700;
+            margin-top: 20px;
+            animation: successGlow 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes successGlow {
+            0% { text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+            100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.8); }
+        }
+
+        .key-message {
+            display: none;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            color: #00c3ff;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            text-shadow: 0 0 10px rgba(0, 195, 255, 0.5);
+        }
+
+        .key-message:hover {
+            color: #00ffea;
+            text-shadow: 0 0 15px rgba(0, 255, 234, 0.8);
+        }
+        
+        @media (max-width: 768px) {
+            .loader-container {
+                padding: 40px 50px;
+                margin: 20px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .progress-container {
+                width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="animated-bg"></div>
+    <div class="particles" id="particles"></div>
+    
+    <div class="loader-container">
+        <div class="logo">Bytox x Lor</div>
+        <div class="subtitle">Roblox Exploit Loader</div>
+        
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="percentage" id="percentage">0%</div>
+        
+        <div class="status-text" id="statusText">
+            جاري التحضير
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        
+        <div class="complete-message" id="completeMessage">
+            ✓ تم التحميل بنجاح!
+        </div>
+
+        <div class="key-message" id="keyMessage">
+            مفتاحك: <span id="keyCode">LORhub-2025812</span>
+        </div>
+    </div>
+
+    <script>
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        function simulateLoading() {
+            const progressBar = document.getElementById('progressBar');
+            const percentage = document.getElementById('percentage');
+            const statusText = document.getElementById('statusText');
+            const completeMessage = document.getElementById('completeMessage');
+            const keyMessage = document.getElementById('keyMessage');
+            
+            const stages = [
+                { progress: 15, text: 'جاري فحص النظام', duration: 1000 },
+                { progress: 30, text: 'جاري تحميل سيرفر ', duration: 1500 },
+                { progress: 50, text: 'جاري تحقق من كود ', duration: 2000 },
+                { progress: 70, text: 'جاري تحميل الكود', duration: 1800 },
+                { progress: 85, text: 'جاري التحقق من الأمان', duration: 1200 },
+                { progress: 100, text: 'اكتمل التحميل', duration: 800 }
+            ];
+            
+            let currentStage = 0;
+            
+            function updateProgress() {
+                if (currentStage < stages.length) {
+                    const stage = stages[currentStage];
+                    progressBar.style.width = stage.progress + '%';
+                    percentage.textContent = stage.progress + '%';
+                    
+                    if (stage.progress < 100) {
+                        statusText.innerHTML = stage.text + 
+                            '<div class="loading-dots"><span></span><span></span><span></span></div>';
+                    } else {
+                        statusText.style.display = 'none';
+                        completeMessage.style.display = 'block';
+                        keyMessage.style.display = 'block';
+                    }
+                    
+                    currentStage++;
+                    setTimeout(updateProgress, stage.duration);
+                }
+            }
+            
+            updateProgress();
+        }
+
+        document.getElementById('keyMessage').addEventListener('click', function() {
+            const key = document.getElementById('keyCode').textContent;
+            navigator.clipboard.writeText(key).then(() => {
+                alert('تم نسخ المفتاح: ' + key);
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            setTimeout(simulateLoading, 500);
+        });
+        
+        document.querySelector('.loader-container').addEventListener('click', function() {
+            this.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
